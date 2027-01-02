@@ -2,16 +2,18 @@ class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
 
-    int curr_sum = nums[0];
-    int max_sum = nums[0];
+    int curr = 0;
+    int max_sum = INT_MIN;
 
-    for(int i = 1; i < nums.size(); i++){
+    for(int i = 0; i < nums.size(); i++){
+        curr += nums[i];
+        max_sum = max(curr, max_sum);
 
-        curr_sum = max(nums[i], curr_sum + nums[i]);
-
-        max_sum = max(max_sum, curr_sum);
+        if(curr < 0){
+            curr = 0;
+        }
     }
 
-    return max_sum;
+    return max_sum; 
 }
 };
